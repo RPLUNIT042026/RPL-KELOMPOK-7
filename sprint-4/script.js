@@ -1236,14 +1236,45 @@ async function handleRegister(event) {
     }
 }
 
-        function handleLogin(event) {
-            event.preventDefault();
-            const email = document.getElementById('login-email').value.trim().toLowerCase();
-            const password = document.getElementById('login-password').value;
-            const account = getDemoAccounts().find(a => a.email.toLowerCase() === email && a.password === password);
-            if (!account) return showAuthMessage('login-message', 'Email atau kata sandi salah. Jika belum punya akun, silakan daftar sebagai Penghuni.');
-            enterApp(account);
-        }
+       
+async function handleLogin(event) {
+    event.preventDefault();
+
+    const email = document.getElementById('login-email').value.trim().toLowerCase();
+    const password = document.getElementById('login-password').value;
+
+    try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) throw error;
+
+        const { data: profile, error: profileError } = await supabaseClient
+            .from('profiles')
+            .select('*')
+            .eq('id', data.user.id)
+            .single();
+
+        if (profileError) throw profileError;
+
+        const account = {
+            name: profile.full_name || data.user.user_metadata.full_name || email,
+            email: data.user.email,
+            role: profile.role || 'penghuni'
+        };
+
+        enterApp(account);
+
+    } catch (error) {
+        showAuthMessage(
+            'login-message',
+            error.message || 'Email atau kata sandi salah.'
+        );
+    }
+}
+
 
         function showLogin() {
             currentAccount = null;
