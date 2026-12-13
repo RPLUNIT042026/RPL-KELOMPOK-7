@@ -1174,27 +1174,67 @@ function renderPengaturanModule(el) {
         }
 
 
-        function handleRegister(event) {
-            event.preventDefault();
-            const name = document.getElementById('register-name').value.trim();
-            const email = document.getElementById('register-email').value.trim().toLowerCase();
-            const password = document.getElementById('register-password').value;
-            const confirm = document.getElementById('register-confirm').value;
-            if (password !== confirm) return showAuthMessage('register-message', 'Kata sandi dan ulangi kata sandi belum sama.');
-            if (getDemoAccounts().some(a => a.email.toLowerCase() === email)) return showAuthMessage('register-message', 'Email ini sudah terdaftar. Silakan masuk menggunakan akun tersebut.');
-            try {
-                const accounts = JSON.parse(localStorage.getItem('simkos_accounts') || '[]');
-                accounts.push({ name, email, role: 'penghuni', password });
-                localStorage.setItem('simkos_accounts', JSON.stringify(accounts));
-            } catch (e) { return showAuthMessage('register-message', 'Akun tidak dapat disimpan di browser ini.'); }
+   
+async function handleRegister(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('register-name').value.trim();
+    const email = document.getElementById('register-email').value.trim().toLowerCase();
+    const password = document.getElementById('register-password').value;
+    const confirm = document.getElementById('register-confirm').value;
+
+    if (password !== confirm) {
+        return showAuthMessage(
+            'register-message',
+            'Kata sandi dan ulangi kata sandi belum sama.'
+        );
+    }
+
+    try {
+        const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    full_name: name,
+                    role: 'penghuni'
+                }
+            }
+        });
+
+        if (error) throw error;
+
+        document.getElementById('register-form')
+            .querySelector('form').reset();
+
+        if (data.session) {
             document.getElementById('login-email').value = email;
             document.getElementById('login-password').value = '';
+
             const roleSelect = document.getElementById('login-role');
             if (roleSelect) roleSelect.value = 'penghuni';
-            document.getElementById('register-form').querySelector('form').reset();
+
             switchAuth('login');
-            showAuthMessage('login-message', 'Akun Penghuni berhasil dibuat. Silakan masuk.', true);
+
+            showAuthMessage(
+                'login-message',
+                'Akun Penghuni berhasil dibuat. Silakan masuk.',
+                true
+            );
+        } else {
+            showAuthMessage(
+                'register-message',
+                'Pendaftaran berhasil. Silakan cek email untuk konfirmasi akun.'
+            );
         }
+
+    } catch (error) {
+        showAuthMessage(
+            'register-message',
+            error.message || 'Pendaftaran gagal. Silakan coba lagi.'
+        );
+    }
+}
 
         function handleLogin(event) {
             event.preventDefault();
