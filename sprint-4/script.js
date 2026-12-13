@@ -137,6 +137,7 @@ const store = {
             penghuni: [
                 { id: 'dashboard', label: 'Dashboard', icon: 'home' },
                 { id: 'kamar', label: 'Data Kamar', icon: 'door-open' },
+                { id: 'pesan-kamar', label: 'Pesan Kamar', icon: 'calendar-check' },
                 { id: 'visualisasi3d', label: 'Visualisasi 3D', icon: 'box' },
                 { id: 'pembayaran', label: 'Riwayat Pembayaran', icon: 'receipt' },
                 { id: 'fasilitas', label: 'Fasilitas Umum', icon: 'coffee' }
