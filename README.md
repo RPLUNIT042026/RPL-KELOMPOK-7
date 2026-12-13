@@ -370,7 +370,7 @@
 
 <br><br>
 
-<a href="https://rplunit042026.github.io/RPLkelompok_7/" target="_blank">
+<a href="https://rplunit042026.github.io/RPL-KELOMPOK-7/" target="_blank">
 <img src="https://img.shields.io/badge/OPEN%20WEBSITE-KOS%20MANAGEMENT-7B4B94?style=for-the-badge&logo=github&logoColor=white" alt="Open Website">
 </a>
 
