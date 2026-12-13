@@ -1,29 +1,26 @@
 
-# Deploy Sprint 4 Only to GitHub Pages
 name: Deploy Sprint 4 Only
 
 on:
   push:
     branches: ["main"]
-
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
+  build:
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
 
     steps:
       - name: Checkout
@@ -34,11 +31,7 @@ jobs:
 
       - name: Prepare Sprint 4 only
         run: |
-          if [ ! -f "sprint-4/index.html" ]; then
-            echo "ERROR: Folder sprint-4 atau index.html tidak ditemukan!"
-            exit 1
-          fi
-
+          test -f sprint-4/index.html
           mkdir -p _site/sprint-4
           cp -r sprint-4/. _site/sprint-4/
 
@@ -47,6 +40,19 @@ jobs:
         with:
           path: ./_site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
