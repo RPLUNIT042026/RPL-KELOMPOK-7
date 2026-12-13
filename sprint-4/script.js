@@ -1,3 +1,12 @@
+// KONEKSI SUPABASE
+const SUPABASE_URL = 'https://xbgckestumcbjkuxxjrl.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_rRx4Poqx1CJOWuA7Lb-ibw_pwGzQNbg';
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
 // Konfigurasi Tailwind CSS
 tailwind.config = {
             theme: {
