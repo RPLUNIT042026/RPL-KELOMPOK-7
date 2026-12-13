@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kosku Space - Sistem Informasi Manajemen Kos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-0 sm:p-3 lg:p-5 flex items-center justify-center">
+
+    <!-- SPLASH SCREEN / LOGO PEMBUKA -->
+    <section id="splash-screen" class="fixed inset-0 z-[200] flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#32145A] via-[#5C2D91] to-[#8B5AD1]">
+        <div class="absolute -top-24 -right-20 w-80 h-80 rounded-full bg-purple-300/20 blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-20 w-80 h-80 rounded-full bg-fuchsia-300/20 blur-3xl"></div>
+        <div class="relative text-center px-6 anim-enter">
+            <div class="mx-auto w-24 h-24 rounded-[2rem] bg-white shadow-2xl flex items-center justify-center mb-6 inline-style-1">
+                <i data-lucide="house" class="w-12 h-12 text-[#6B35A5]"></i>
+            </div>
+            <h1 class="text-4xl sm:text-5xl font-black tracking-[.12em] text-white">Kosku Space</h1>
+            <p class="mt-3 text-sm sm:text-base tracking-[.22em] uppercase text-purple-100">Sistem Informasi Manajemen Kos</p>
+            <div class="mt-8 flex justify-center gap-2"><span class="w-2 h-2 rounded-full bg-white animate-bounce"></span><span class="w-2 h-2 rounded-full bg-white/80 animate-bounce [animation-delay:150ms]"></span><span class="w-2 h-2 rounded-full bg-white/60 animate-bounce [animation-delay:300ms]"></span></div>
+            <p class="mt-4 text-xs text-purple-100/80">Mudah • Praktis • Terorganisir</p>
+        </div>
+    </section>
+
+    <!-- HALAMAN AWAL / LOGIN DAN REGISTRASI -->
+    <section id="login-screen" class="fixed inset-0 z-[100] overflow-y-auto bg-[#F7F3FF]">
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-32 -right-24 w-96 h-96 rounded-full bg-purple-200/60 blur-3xl"></div>
+            <div class="absolute -bottom-40 -left-24 w-[28rem] h-[28rem] rounded-full bg-violet-200/60 blur-3xl"></div>
+            <div class="absolute inset-0 opacity-[.22] inline-style-2"></div>
+        </div>
+        <div class="relative min-h-screen max-w-7xl mx-auto px-5 py-6 sm:px-8 lg:px-12 flex flex-col">
+            <header class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl banner-purple text-white flex items-center justify-center shadow-lg"><i data-lucide="house" class="w-6 h-6"></i></div>
+                    <div><div class="font-extrabold tracking-wide text-sim-textDark">Kosku Space</div><div class="text-[10px] tracking-[.18em] text-sim-textMuted uppercase">Manajemen Hunian</div></div>
+                </div>
+                <div class="hidden sm:flex items-center gap-2 text-xs font-semibold text-sim-textMuted bg-white/80 border border-purple-100 rounded-full px-4 py-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Sistem Informasi Kos</div>
+            </header>
+
+            <main class="flex-1 grid lg:grid-cols-[1.08fr_.92fr] lg:grid-rows-[auto_1fr] gap-x-14 gap-y-6 items-center py-8 lg:py-10">
+
+                <!-- A: Judul sambutan -->
+                <div class="max-w-2xl lg:col-start-1 lg:row-start-1 lg:self-start">
+                    <div class="inline-flex items-center gap-2 rounded-full bg-white border border-purple-100 px-4 py-2 text-xs font-bold text-[#7546B5] shadow-sm mb-5"><i data-lucide="sparkles" class="w-4 h-4"></i> Pengelolaan kos lebih praktis</div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.1] tracking-tight text-[#2E1A47]">Selamat datang di <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7B3FE4] to-[#B184F4]">Kosku Space.</span></h1>
+                    <p class="mt-4 text-base leading-relaxed text-[#756488] max-w-xl">Satu ruang untuk mengelola Kos Bulanan dan Kos Fleksibel, kamar, penghuni, serta pembayaran dengan lebih rapi.</p>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/85 border border-purple-100 px-3 py-1.5 text-xs font-bold text-sim-textDark"><i data-lucide="bed-double" class="w-4 h-4 text-violet-600"></i> Data Kamar</span>
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/85 border border-purple-100 px-3 py-1.5 text-xs font-bold text-sim-textDark"><i data-lucide="wallet" class="w-4 h-4 text-fuchsia-600"></i> Pembayaran</span>
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/85 border border-purple-100 px-3 py-1.5 text-xs font-bold text-sim-textDark"><i data-lucide="bell-ring" class="w-4 h-4 text-indigo-600"></i> Pengingat</span>
+                    </div>
+                </div>
+
+                <!-- C: Kartu login / daftar -->
+                <div class="w-full max-w-md mx-auto lg:ml-auto lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center">
+                    <div class="bg-white rounded-[2rem] p-7 sm:p-8 shadow-[0_25px_80px_-25px_rgba(77,43,125,.28)] border border-white">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl banner-purple text-white flex items-center justify-center shadow-lg"><i data-lucide="door-open" class="w-7 h-7"></i></div>
+                            <span class="text-[10px] font-extrabold tracking-[.18em] text-[#9A7DBB]">PORTAL KOSKU SPACE</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 p-1.5 rounded-xl bg-[#F5F0FC] mb-6">
+                            <button id="tab-login" type="button" onclick="switchAuth('login')" class="py-3 rounded-lg text-sm font-extrabold bg-white text-[#5C2D91] shadow-sm">Masuk</button>
+                            <button id="tab-register" type="button" onclick="switchAuth('register')" class="py-3 rounded-lg text-sm font-bold text-[#8A78A0]">Buat Akun</button>
+                        </div>
+
+                        <div id="login-form">
+                            <h2 class="text-2xl font-extrabold text-sim-textDark">Masuk ke akun</h2>
+                            <p class="text-sm leading-relaxed text-sim-textMuted mt-2 mb-5">Masuk menggunakan akun terdaftar. Sistem akan mengenali peran akun secara otomatis.</p>
+
+                            <div class="space-y-4">
+                                <div class="hidden">
+                                    <label class="block text-xs font-bold text-sim-textDark mb-2" for="login-role">Masuk sebagai</label>
+                                    <select id="login-role" required class="w-full p-3.5 rounded-xl border border-purple-200 bg-[#FCFAFF] text-sm text-sim-textDark focus:outline-none focus:ring-2 focus:ring-purple-300">
+                                        <option value="admin">Admin</option>
+                                        <option value="pemilik">Pemilik Kos</option>
+                                        <option value="penghuni">Penghuni Kos</option>
+                                    </select>
+                                </div>
+                                <p id="login-message" class="hidden text-xs font-semibold rounded-lg p-3"></p>
+
+                                <div id="login-main" class="space-y-4">
+                                    <div id="social-buttons" class="grid grid-cols-3 gap-2.5">
+                                        <button id="btn-google" type="button" onclick="socialLogin('google')" class="flex flex-col items-center justify-center gap-1.5 py-3 rounded-xl border border-purple-200 bg-white hover:bg-[#F8F4FF] hover:border-purple-300 text-[11px] font-bold text-sim-textDark transition disabled:opacity-60 disabled:cursor-not-allowed">
+                                            <svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true"><path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.81z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-3c-1.08.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.29A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.57.39-2.29v-3.1H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4.01-3.1z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4.01 3.1C6.23 6.88 8.88 4.77 12 4.77z"/></svg>
+                                            <span>Google</span>
+                                        </button>
+                                        <button id="btn-facebook" type="button" onclick="socialLogin('facebook')" class="flex flex-col items-center justify-center gap-1.5 py-3 rounded-xl border border-purple-200 bg-white hover:bg-[#F8F4FF] hover:border-purple-300 text-[11px] font-bold text-sim-textDark transition disabled:opacity-60 disabled:cursor-not-allowed">
+                                            <svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true"><path fill="#1877F2" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.88v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg>
+                                            <span>Facebook</span>
+                                        </button>
+                                        <button id="btn-phone" type="button" onclick="showPhonePanel()" class="flex flex-col items-center justify-center gap-1.5 py-3 rounded-xl border border-purple-200 bg-white hover:bg-[#F8F4FF] hover:border-purple-300 text-[11px] font-bold text-sim-textDark transition disabled:opacity-60 disabled:cursor-not-allowed">
+                                            <i data-lucide="smartphone" class="w-5 h-5 text-emerald-600"></i>
+                                            <span>No. HP</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="flex items-center gap-3 text-[11px] font-semibold text-[#9A87B3]"><span class="h-px flex-1 bg-purple-100"></span>atau dengan email<span class="h-px flex-1 bg-purple-100"></span></div>
+
+                                    <form onsubmit="handleLogin(event)" class="space-y-4">
+                                        <div>
+                                            <label class="block text-xs font-bold text-sim-textDark mb-2" for="login-email">Email</label>
+                                            <input id="login-email" type="email" required autocomplete="username" placeholder="nama@email.com" class="w-full p-3.5 rounded-xl border border-purple-200 bg-[#FCFAFF] text-sm text-sim-textDark focus:outline-none focus:ring-2 focus:ring-purple-300">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-sim-textDark mb-2" for="login-password">Kata Sandi</label>
+                                            <div class="relative">
+                                                <input id="login-password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi" class="w-full p-3.5 pr-12 rounded-xl border border-purple-200 bg-[#FCFAFF] text-sm text-sim-textDark focus:outline-none focus:ring-2 focus:ring-purple-300">
+                                                <button type="button" onclick="togglePassword('login-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#8A78A0] p-1" aria-label="Tampilkan kata sandi"><i data-lucide="eye" class="w-5 h-5"></i></button>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-[#7B3FE4] to-[#5C2D91] hover:brightness-110 text-white font-extrabold shadow-lg shadow-purple-200 transition flex items-center justify-center gap-2">Masuk Dashboard <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                                    </form>
+
+                                    <div class="rounded-xl border border-purple-200 bg-[#F8F4FF] p-3.5">
+                                        <div class="flex items-center justify-between mb-2.5">
+                                            <p class="text-xs font-extrabold text-[#5C2D91]">Akun demo</p>
+                                            <span class="text-[10px] text-sim-textMuted">Klik untuk isi otomatis</span>
+                                        </div>
+                                        <div class="space-y-2">
+                                            <button type="button" onclick="useDemoAccount('admin')" class="w-full flex items-center gap-3 text-left bg-white rounded-lg border border-purple-100 hover:border-purple-300 px-3 py-2 transition">
+                                                <span class="w-8 h-8 rounded-lg bg-violet-100 text-violet-700 flex items-center justify-center shrink-0"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
+                                                <span class="min-w-0 flex-1"><span class="block text-xs font-extrabold text-sim-textDark">Admin</span><span class="block text-[10px] text-sim-textMuted truncate">admin@simkos.demo · Admin123</span></span>
+                                                <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-[#9A7DBB] shrink-0"></i>
+                                            </button>
+                                            <button type="button" onclick="useDemoAccount('pemilik')" class="w-full flex items-center gap-3 text-left bg-white rounded-lg border border-purple-100 hover:border-purple-300 px-3 py-2 transition">
+                                                <span class="w-8 h-8 rounded-lg bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center shrink-0"><i data-lucide="building-2" class="w-4 h-4"></i></span>
+                                                <span class="min-w-0 flex-1"><span class="block text-xs font-extrabold text-sim-textDark">Pemilik Kos</span><span class="block text-[10px] text-sim-textMuted truncate">pemilik@simkos.demo · Pemilik123</span></span>
+                                                <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-[#9A7DBB] shrink-0"></i>
+                                            </button>
+                                            <button type="button" onclick="useDemoAccount('penghuni')" class="w-full flex items-center gap-3 text-left bg-white rounded-lg border border-purple-100 hover:border-purple-300 px-3 py-2 transition">
+                                                <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0"><i data-lucide="user-round" class="w-4 h-4"></i></span>
+                                                <span class="min-w-0 flex-1"><span class="block text-xs font-extrabold text-sim-textDark">Penghuni Kos</span><span class="block text-[10px] text-sim-textMuted truncate">penghuni@simkos.demo · Penghuni123</span></span>
+                                                <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-[#9A7DBB] shrink-0"></i>
+                                            </button>
+                                        </div>
+                                        <div class="mt-3 pt-3 border-t border-purple-100 text-[10px] leading-relaxed text-sim-textMuted">
+                                            <p class="mb-1.5"><b class="text-sim-textDark">Nomor HP demo</b> · kode OTP <b class="text-sim-textDark">123456</b></p>
+                                            <div class="flex flex-wrap gap-1.5">
+                                                <button type="button" onclick="useDemoPhone('81111111111')" class="px-2 py-1 rounded-md bg-white border border-purple-100 hover:border-purple-300 font-bold text-[#5C2D91] transition">0811-1111-1111 · Admin</button>
+                                                <button type="button" onclick="useDemoPhone('82222222222')" class="px-2 py-1 rounded-md bg-white border border-purple-100 hover:border-purple-300 font-bold text-[#5C2D91] transition">0822-2222-2222 · Pemilik</button>
+                                                <button type="button" onclick="useDemoPhone('83333333333')" class="px-2 py-1 rounded-md bg-white border border-purple-100 hover:border-purple-300 font-bold text-[#5C2D91] transition">0833-3333-3333 · Penghuni</button>
+                                            </div>
+                                            <p class="mt-2.5"><b class="text-sim-textDark">Google &amp; Facebook</b> berjalan dalam mode simulasi: langsung masuk sebagai Pemilik Kos atau Penghuni Kos sesuai pilihan di atas.</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-center text-xs text-sim-textMuted">Belum punya akun? <button type="button" onclick="switchAuth('register')" class="font-extrabold text-[#7546B5] hover:underline">Daftar sekarang</button></p>
+                                </div>
+
+                                <div id="phone-panel" class="hidden">
+                                    <button type="button" onclick="hidePhonePanel()" class="inline-flex items-center gap-1 text-xs font-bold text-[#7546B5] mb-4"><i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali</button>
+                                    <div class="flex items-center gap-3 mb-4">
+                                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="smartphone" class="w-5 h-5"></i></div>
+                                        <div><div class="text-sm font-extrabold text-sim-textDark">Masuk dengan nomor HP</div><div class="text-[11px] text-sim-textMuted">Kode OTP 6 digit dikirim ke nomor kamu</div></div>
+                                    </div>
+
+                                    <div id="phone-step-1" class="space-y-4">
+                                        <div>
+                                            <label class="block text-xs font-bold text-sim-textDark mb-2" for="phone-number">Nomor HP</label>
+                                            <div class="flex">
+                                                <span class="px-3.5 flex items-center rounded-l-xl border border-r-0 border-purple-200 bg-[#F5F0FC] text-sm font-bold text-[#5C2D91]">+62</span>
+                                                <input id="phone-number" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="812 3456 7890" onkeydown="if(event.key==='Enter'){event.preventDefault();sendPhoneOtp();}" class="w-full p-3.5 rounded-r-xl border border-purple-200 bg-[#FCFAFF] text-sm text-sim-textDark focus:outline-none focus:ring-2 focus:ring-purple-300">
+                                            </div>
+                                        </div>
+                                        <button type="button" onclick="sendPhoneOtp()" class="w-full py-4 rounded-xl bg-gradient-to-r from-[#7B3FE4] to-[#5C2D91] hover:brightness-110 text-white font-extrabold shadow-lg shadow-purple-200 transition flex items-center justify-center gap-2">Kirim Kode OTP <i data-lucide="send" class="w-4 h-4"></i></button>
+                                    </div>
+
+                                    <div id="phone-step-2" class="hidden space-y-4">
+                                        <p class="text-xs text-sim-textMuted">Kode OTP dikirim ke <b id="phone-shown" class="text-sim-textDark"></b>.</p>
+                                        <input id="phone-otp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyPhoneOtp();}" class="w-full p-3.5 rounded-xl border border-purple-200 bg-[#FCFAFF] text-center text-2xl tracking-[.5em] font-extrabold text-sim-textDark focus:outline-none focus:ring-2 focus:ring-purple-300">
+                                        <div class="rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] p-2.5 font-semibold">Mode demo: kode OTP adalah <b>123456</b>.</div>
+                                        <button type="button" onclick="verifyPhoneOtp()" class="w-full py-4 rounded-xl bg-gradient-to-r from-[#7B3FE4] to-[#5C2D91] hover:brightness-110 text-white font-extrabold shadow-lg shadow-purple-200 transition flex items-center justify-center gap-2">Verifikasi &amp; Masuk <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                                        <div class="flex items-center justify-between text-xs">
+                                            <button type="button" onclick="backToPhoneStep1()" class="font-bold text-[#7546B5] hover:underline">Ubah nomor</button>
+                                            <button id="phone-resend" type="button" onclick="sendPhoneOtp(true)" class="font-bold text-[#7546B5] hover:underline disabled:text-[#B3A5C7] disabled:no-underline disabled:cursor-not-allowed">Kirim ulang kode</button>
+                                        </div>
+                                    </div>
+
+                                    <p id="phone-message" class="hidden mt-4 text-xs font-semibold rounded-lg p-3"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="register-form" class="hidden">
+                            <h2 class="text-2xl font-extrabold text-sim-textDark">Buat akun baru</h2>
+                            <p class="text-sm leading-relaxed text-sim-textMuted mt-2 mb-6">Daftarkan akun terlebih dahulu sebelum masuk ke Kosku Space.</p>
+                            <form onsubmit="handleRegister(event)" class="space-y-3.5">
+                                <div>
+                                    <label class="block text-xs font-bold text-sim-textDark mb-2" for="register-name">Nama Lengkap</label>
+                                    <input id="register-name" type="text" required autocomplete="name" placeholder="Masukkan nama lengkap" class="w-full p-3.5 rounded-xl border border-purple-200 bg-[#FCFAFF] text-sm text-sim-textDark focus:outline-none focus:ring-2 focus:ring-purple-300">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-sim-textDark mb-2" for="register-email">Email</label>
+                                    <input id="register-email" type="email" required autocomplete="email" placeholder="nama@email.com" class="w-full p-3.5 rounded-xl border border-purple-200 bg-[#FCFAFF] text-sm text-sim-textDark focus:outline-none focus:ring-2 focus:ring-purple-300">
+                                </div>
+                                <div class="rounded-xl border border-purple-200 bg-purple-50 px-3.5 py-3"><span class="block text-[11px] font-bold text-sim-textMuted">Jenis akun</span><span class="text-sm font-extrabold text-[#5C2D91]">Penghuni Kos</span><select id="register-role" class="hidden"><option value="penghuni" selected>Penghuni Kos</option></select></div>
+                                <div>
+                                    <label class="block text-xs font-bold text-sim-textDark mb-2" for="register-password">Buat Kata Sandi</label>
+                                    <div class="relative">
+                                        <input id="register-password" type="password" required minlength="4" autocomplete="new-password" placeholder="Minimal 4 karakter" class="w-full p-3.5 pr-12 rounded-xl border border-purple-200 bg-[#FCFAFF] text-sm text-sim-textDark focus:outline-none focus:ring-2 focus:ring-purple-300">
+                                        <button type="button" onclick="togglePassword('register-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#8A78A0] p-1" aria-label="Tampilkan kata sandi"><i data-lucide="eye" class="w-5 h-5"></i></button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-sim-textDark mb-2" for="register-confirm">Ulangi Kata Sandi</label>
+                                    <div class="relative">
+                                        <input id="register-confirm" type="password" required minlength="4" autocomplete="new-password" placeholder="Ulangi kata sandi" class="w-full p-3.5 pr-12 rounded-xl border border-purple-200 bg-[#FCFAFF] text-sm text-sim-textDark focus:outline-none focus:ring-2 focus:ring-purple-300">
+                                        <button type="button" onclick="togglePassword('register-confirm', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#8A78A0] p-1" aria-label="Tampilkan kata sandi"><i data-lucide="eye" class="w-5 h-5"></i></button>
+                                    </div>
+                                </div>
+                                <p id="register-message" class="hidden text-xs font-semibold rounded-lg p-3"></p>
+                                <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-[#7B3FE4] to-[#5C2D91] hover:brightness-110 text-white font-extrabold shadow-lg shadow-purple-200 transition flex items-center justify-center gap-2">Buat Akun <i data-lucide="user-plus" class="w-4 h-4"></i></button>
+                            </form>
+                            <p class="text-center text-xs text-sim-textMuted mt-5">Sudah punya akun? <button type="button" onclick="switchAuth('login')" class="font-extrabold text-[#7546B5] hover:underline">Masuk di sini</button></p>
+                        </div>
+                    </div>
+                    <div class="text-center text-[11px] text-[#9886AD] mt-5">Mudah • Praktis • Terorganisir</div>
+                    <p class="text-center text-[10px] text-[#A08EB4] mt-2">Akun demo disimpan pada browser/perangkat ini.</p>
+                </div>
+
+                <!-- B: Gambar 3D gedung kos -->
+                <div class="w-full max-w-[600px] lg:col-start-1 lg:row-start-2 lg:self-start">
+                    <div class="bg-white/80 border border-white rounded-3xl p-3 shadow-[0_25px_60px_-25px_rgba(77,43,125,.3)]">
+                        <img data-img="gedung" alt="Render 3D gedung kos tiga lantai pada sore hari" class="w-full rounded-2xl block aspect-[16/11] object-cover">
+                    </div>
+                </div>
+            </main>
+            <footer class="text-center text-[11px] text-[#A08EB4] py-3">© Kosku Space · Sistem Informasi Manajemen Kos</footer>
+        </div>
+    </section>
+
+    <!-- Toast Container -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Mobile Backdrop -->
+    <div id="mobile-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-[#3B1A63]/60 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- OUTER ROUNDED APP SHELL -->
+    <div id="app-shell" class="main-shell hidden w-full max-w-[1440px] min-h-screen sm:min-h-[820px] sm:rounded-[28px] border border-white/80 flex overflow-hidden relative">
+
+        <!-- LEFT DARK PURPLE SIDEBAR -->
+        <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-[235px] sidebar-bg text-white flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0 select-none overflow-hidden">
+            <div class="relative z-10">
+                <div class="px-6 pt-7 pb-6 flex items-center justify-between">
+                    <div onclick="setPage('dashboard')" class="flex items-center gap-3 cursor-pointer">
+                        <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none">
+                            <path d="M18 4L4 15.5H8.5V30H15V21.5H21V30H27.5V15.5H32L18 4Z" fill="#D4C2FA"/>
+                            <path d="M18 4L32 15.5H27.5V30H21V21.5H18V4Z" fill="#A886F4"/>
+                            <rect x="15.5" y="13" width="5" height="5" rx="1" fill="#5C2D91"/>
+                        </svg>
+                        <span class="font-extrabold text-[19px] tracking-wide text-white">Kosku Space</span>
+                    </div>
+                    <button onclick="toggleSidebar()" class="lg:hidden text-purple-200 hover:text-white p-1">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <nav id="nav-menu" class="px-3.5 space-y-1.5"></nav>
+            </div>
+
+            <!-- Bottom Decorative Illustration + Logout -->
+            <div class="relative mt-auto pt-10">
+                <img data-img="gedung" alt="" class="block w-[calc(100%-24px)] mx-auto rounded-xl mb-3">
+                <div class="px-4 pb-5 pt-2 bg-[#3B1A63] relative z-10">
+                    <button onclick="showLogin()" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-purple-200 hover:text-white hover:bg-white/10 transition-all text-sm font-semibold">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- RIGHT CONTENT WORKSPACE -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <header class="px-5 sm:px-8 pt-5 pb-3 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl bg-white text-sim-textDark shadow-xs">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#E2D4FC] via-[#F3EAFD] to-[#CDB5F5] flex items-center justify-center shadow-xs border border-white shrink-0">
+                        <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+                            <path d="M14 3L3 12H6.5V24H11.5V17H16.5V24H21.5V12H25L14 3Z" fill="#7B3FE4"/>
+                            <path d="M14 3L25 12H21.5V24H16.5V17H14V3Z" fill="#5C2D91"/>
+                            <rect x="12" y="10" width="4" height="4" rx="0.8" fill="#F4A261"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-lg sm:text-[22px] font-extrabold text-sim-textDark tracking-tight">
+                        Sistem Informasi Manajemen Kos
+                    </h1>
+                </div>
+
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <div class="relative">
+                        <button onclick="toggleNotifPanel()" class="relative p-2 rounded-full hover:bg-white/70 text-sim-accent transition-colors">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                            </svg>
+                            <span id="bell-dot" class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-[#F4EFFA]"></span>
+                        </button>
+                        <div id="notif-panel" class="hidden absolute right-0 mt-2 w-72 white-soft-card rounded-2xl p-4 shadow-xl z-50">
+                            <div class="flex items-center justify-between pb-2 mb-2 border-b border-purple-100">
+                                <span class="text-xs font-extrabold text-sim-textDark">Notifikasi</span>
+                                <button onclick="clearNotifs()" class="text-[11px] font-bold text-sim-accent hover:underline">Tandai Dibaca</button>
+                            </div>
+                            <div id="notif-items" class="space-y-2 text-xs max-h-56 overflow-y-auto"></div>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <button onclick="openLogoutModal()" class="flex items-center gap-2.5 py-1 pl-1.5 pr-2.5 rounded-full hover:bg-white/70 transition-all cursor-pointer">
+                            <div id="header-avatar" class="w-9 h-9 rounded-full bg-gradient-to-b from-[#FED7AA] to-[#CDB5F5] p-0.5 shadow-xs overflow-hidden border border-white">
+                                <svg viewBox="0 0 40 40" class="w-full h-full rounded-full bg-[#EADEFC]">
+                                    <circle cx="20" cy="15" r="7" fill="#FDBA74"/>
+                                    <path d="M12 14C12 9 28 9 28 14C28 11 24 8 20 8C16 8 12 11 12 14Z" fill="#3B1A63"/>
+                                    <path d="M8 38C8 29 32 29 32 38" fill="#7B3FE4"/>
+                                </svg>
+                            </div>
+                            <span id="header-role-text" class="text-sm font-bold text-sim-textDark">Admin</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-sim-textDark"></i>
+                        </button>
+
+                        <div id="role-menu" style="display:none" class="hidden absolute right-0 mt-2 w-56 white-soft-card rounded-2xl p-2 shadow-xl z-50 border border-purple-200">
+                            <div class="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-sim-textMuted">Ganti Tampilan Dashboard</div>
+                            <button onclick="changeRole('admin')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-purple-100/80 text-left transition-colors">
+                                <div>
+                                    <div class="text-xs font-extrabold text-sim-textDark">Admin</div>
+                                    <div class="text-[11px] text-sim-textMuted">Dashboard Pengelola</div>
+                                </div>
+                                <span id="check-admin" class="text-sim-accent font-bold text-xs">✓</span>
+                            </button>
+                            <button onclick="changeRole('pemilik')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-purple-100/80 text-left transition-colors">
+                                <div>
+                                    <div class="text-xs font-extrabold text-sim-textDark">Pemilik</div>
+                                    <div class="text-[11px] text-sim-textMuted">Dashboard Owner Kos</div>
+                                </div>
+                                <span id="check-pemilik" class="text-sim-accent font-bold text-xs hidden">✓</span>
+                            </button>
+                            <button onclick="changeRole('penghuni')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-purple-100/80 text-left transition-colors">
+                                <div>
+                                    <div class="text-xs font-extrabold text-sim-textDark">Penghuni</div>
+                                    <div class="text-[11px] text-sim-textMuted">Data penghuni belum diisi</div>
+                                </div>
+                                <span id="check-penghuni" class="text-sim-accent font-bold text-xs hidden">✓</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main id="workspace-body" class="flex-1 px-5 sm:px-8 pb-7 pt-2"></main>
+        </div>
+    </div>
+
+    <!-- MODAL OVERLAY -->
+    <div id="app-modal" class="fixed inset-0 bg-[#3B1A63]/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div id="app-modal-content" class="bg-white rounded-[24px] max-w-lg w-full p-6 shadow-2xl border border-purple-100 max-h-[90vh] overflow-y-auto anim-enter"></div>
+    </div>
+
+    <script src="visualisasi3d.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
